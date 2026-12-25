@@ -19,7 +19,7 @@
 | **01** | **AI 上下文打包与脱敏 (`ctxpack`)** | 一键按 `.gitignore` 扫描项目、估算中英文 Token 占用、自动脱敏常见密钥，导出 Markdown / XML / JSON 及可视化报告 | `python -m aitools ctx` | [查看文档](tools/01-ai-context/README.md) |
 | **02** | **视觉卡片工坊 (Web)** | 纯本地把代码片段、AI 对话、Markdown 笔记生成高颜值卡片，支持 8 套主题、纯 SVG 与 2 倍高清 PNG 导出 | [在线体验](https://qgs007.github.io/ai-tools-notes/) / `aitools card` | [查看文档](tools/02-visual-cards/README.md) |
 | **03** | **智能字幕工坊 (`srt_studio`)** | SRT / VTT / ASS 互转、长句自然断句、时间轴平移/变速、中英双语合并、阅读速度/重叠/敏感词质检与离线校对页 | `python -m aitools srt` | [查看文档](tools/03-subtitle-studio/README.md) |
-| **WF** | **AI 工作流存档** | 完整保留原有的 ComfyUI SDXL 人像工作流（`workflow.json`），后续工作流可继续按类归档 | [`workflow.json`](workflow.json) | [查看文档](workflows/README.md) |
+| **WF** | **ComfyUI 工作流大全（12+ 套）** | 覆盖**视频**（Qwen 提示词 + Wan2.1 文生/图生/首尾帧、LTX-Video）、**文生图**（Qwen-Image 中文排版、Flux.1、SDXL Refiner）、**图生图**（Qwen-Image-Edit 指令改图、风格迁移、局部重绘）、**超分放大与 ControlNet 控图**，另原样保留 `workflow.json` | `python -m aitools wf` | [查看目录](workflows/README.md) |
 
 ---
 
@@ -58,7 +58,7 @@ ai-tools-notes/
 │   ├── 01-ai-context/           # AI 上下文打包、Token 统计与密钥脱敏
 │   ├── 02-visual-cards/         # 零 CDN 代码/对话/Markdown 卡片网页工具（GitHub Pages）
 │   └── 03-subtitle-studio/      # SRT / VTT / ASS 转换、断句、对齐、双语合并与质检
-├── workflows/                   # 工作流分类说明（根目录 workflow.json 原样保留）
+├── workflows/                   # 12 套分类 ComfyUI 工作流（视频/文生图/图生图/超分控图）
 ├── examples/                    # 示例脚本与中英双语字幕样例
 ├── tests/                       # 标准库单元测试（CI 覆盖 Linux 与 Windows）
 ├── workflow.json                # 原有 ComfyUI SDXL 人像生成工作流

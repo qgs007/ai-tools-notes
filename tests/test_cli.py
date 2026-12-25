@@ -46,6 +46,13 @@ class TestUnifiedCLI(unittest.TestCase):
         self.assertEqual(res.returncode, 0, msg=res.stderr)
         self.assertIn("--port", res.stdout)
 
+    def test_wf_command(self):
+        res = self._run("wf")
+        self.assertEqual(res.returncode, 0, msg=res.stderr)
+        self.assertIn("qwen-image-t2i.json", res.stdout)
+        self.assertIn("qwen-prompt-wan21-t2v.json", res.stdout)
+        self.assertIn("Total: 13 workflow JSON file(s)", res.stdout)
+
 
 if __name__ == "__main__":
     unittest.main()

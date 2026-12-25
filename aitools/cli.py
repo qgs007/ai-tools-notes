@@ -14,6 +14,7 @@ import argparse
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import importlib.util
+import json
 from pathlib import Path
 import sys
 from typing import Sequence
@@ -25,6 +26,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 CTXPACK_PATH = REPO_ROOT / "tools" / "01-ai-context" / "ctxpack.py"
 CARD_DIR = REPO_ROOT / "tools" / "02-visual-cards"
 SRT_STUDIO_PATH = REPO_ROOT / "tools" / "03-subtitle-studio" / "srt_studio.py"
+WORKFLOWS_DIR = REPO_ROOT / "workflows"
 
 
 def _load_module(name: str, path: Path):
@@ -52,8 +54,35 @@ def _cmd_list() -> int:
     print("             Path: tools/03-subtitle-studio/srt_studio.py")
     print("             Run : python -m aitools srt check examples/sample_en.srt")
     print()
-    print("  [WF] wf    ComfyUI SDXL Portrait Workflow")
-    print("             Path: workflow.json (docs: workflows/README.md)")
+    print("  [WF] wf    ComfyUI Workflows Library (12+ categorized workflows + workflow.json)")
+    print("             Path: workflows/ (docs: workflows/README.md)")
+    print("             Run : python -m aitools wf")
+    return 0
+
+
+def _cmd_workflows() -> int:
+    print(f"ComfyUI Workflows Library — {WORKFLOWS_DIR.name}/")
+    print("=" * 76)
+    root_wf = REPO_ROOT / "workflow.json"
+    items: list[tuple[str, str, int, int]] = []
+    if root_wf.is_file():
+        data = json.loads(root_wf.read_text(encoding="utf-8"))
+        items.append(("root", "workflow.json", len(data.get("nodes", [])), len(data.get("links", []))))
+    if WORKFLOWS_DIR.is_dir():
+        for wf_path in sorted(WORKFLOWS_DIR.rglob("*.json")):
+            rel = wf_path.relative_to(WORKFLOWS_DIR)
+            cat = rel.parts[0] if len(rel.parts) > 1 else "general"
+            data = json.loads(wf_path.read_text(encoding="utf-8"))
+            items.append((cat, f"workflows/{rel.as_posix()}", len(data.get("nodes", [])), len(data.get("links", []))))
+    if not items:
+        print("No workflow JSON files found.")
+        return 0
+    print(f"{'CATEGORY':<22} {'NODES':>5} {'LINKS':>5}  FILE")
+    print("-" * 76)
+    for cat, rel_str, n_nodes, n_links in items:
+        print(f"{cat:<22} {n_nodes:>5} {n_links:>5}  {rel_str}")
+    print("-" * 76)
+    print(f"Total: {len(items)} workflow JSON file(s). Drag and drop any file into ComfyUI.")
     return 0
 
 
@@ -100,13 +129,14 @@ def main(argv: Sequence[str] | None = None) -> int:
     _configure_utf8_stdio()
     args = list(sys.argv[1:] if argv is None else argv)
     if not args or args[0] in ("-h", "--help"):
-        print("usage: aitools {list,ctx,card,srt} [options...]")
+        print("usage: aitools {list,ctx,card,srt,wf} [options...]")
         print()
         print("commands:")
         print("  list     Show all categorized tools and quick commands")
         print("  ctx      Run 01-ai-context/ctxpack.py")
         print("  card     Launch 02-visual-cards local web server")
         print("  srt      Run 03-subtitle-studio/srt_studio.py")
+        print("  wf       List all categorized ComfyUI workflow JSONs")
         print("  --version  Show version")
         return 0
 
@@ -116,6 +146,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         return 0
     if cmd == "list":
         return _cmd_list()
+    if cmd in ("wf", "workflows"):
+        return _cmd_workflows()
     if cmd == "ctx":
         mod = _load_module("aitools_ctxpack", CTXPACK_PATH)
         return mod.main(rest)

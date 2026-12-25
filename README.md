@@ -19,7 +19,7 @@ A **zero-dependency, privacy-first** collection of practical tools and workflows
 | **01** | **AI Context Packer (`ctxpack`)** | Pack a codebase into LLM-ready Markdown/XML/JSON, estimate CJK-aware token budgets, and auto-redact leaked secrets | `python -m aitools ctx` | [README](tools/01-ai-context/README.md) |
 | **02** | **Visual Cards Studio (Web)** | Turn code snippets, AI chat transcripts, or Markdown notes into crisp SVG / 2× PNG cards completely offline | [Live Studio](https://qgs007.github.io/ai-tools-notes/) / `aitools card` | [README](tools/02-visual-cards/README.md) |
 | **03** | **Smart Subtitle Studio (`srt_studio`)** | Convert SRT/VTT/ASS, smart-split long lines, shift/scale timing, merge bilingual tracks, run QA checks, and preview in HTML | `python -m aitools srt` | [README](tools/03-subtitle-studio/README.md) |
-| **WF** | **AI Workflows** | Preserved ComfyUI SDXL portrait workflow (`workflow.json`) and future workflow notes | [`workflow.json`](workflow.json) | [README](workflows/README.md) |
+| **WF** | **ComfyUI Workflows (12+)** | Ready-to-load workflows for **Video** (Qwen/Wan2.1 T2V, I2V, FLF2V, LTX-Video), **T2I** (Qwen-Image, Flux.1, SDXL Refiner), **I2I** (Qwen-Image-Edit, Img2Img, Inpaint), and **Upscale / ControlNet** + original `workflow.json` | `python -m aitools wf` | [README](workflows/README.md) |
 
 ---
 
@@ -59,7 +59,7 @@ ai-tools-notes/
 │   ├── 01-ai-context/           # Context packer, token analyzer & secret redactor
 │   ├── 02-visual-cards/         # Zero-CDN Code / AI Chat / Markdown card studio (GitHub Pages)
 │   └── 03-subtitle-studio/      # SRT / VTT / ASS converter, splitter, syncer, merger & QA
-├── workflows/                   # Workflow documentation (root workflow.json preserved)
+├── workflows/                   # 12 categorized ComfyUI workflows (video, T2I, I2I, upscale/control)
 ├── examples/                    # Safe demo code & bilingual subtitle samples
 ├── tests/                       # Stdlib unittest suite (CI on Linux & Windows)
 ├── workflow.json                # Original ComfyUI SDXL portrait workflow
