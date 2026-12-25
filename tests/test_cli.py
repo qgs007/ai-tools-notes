@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -10,9 +11,13 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 
 class TestUnifiedCLI(unittest.TestCase):
     def _run(self, *args: str) -> subprocess.CompletedProcess[str]:
+        env = dict(os.environ)
+        env["PYTHONUTF8"] = "1"
+        env["PYTHONIOENCODING"] = "utf-8"
         return subprocess.run(
             [sys.executable, "-m", "aitools", *args],
             cwd=str(REPO_ROOT),
+            env=env,
             capture_output=True,
             text=True,
             encoding="utf-8",
