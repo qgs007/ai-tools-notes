@@ -1,0 +1,46 @@
+from __future__ import annotations
+
+from pathlib import Path
+import subprocess
+import sys
+import unittest
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+
+
+class TestUnifiedCLI(unittest.TestCase):
+    def _run(self, *args: str) -> subprocess.CompletedProcess[str]:
+        return subprocess.run(
+            [sys.executable, "-m", "aitools", *args],
+            cwd=str(REPO_ROOT),
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            check=False,
+        )
+
+    def test_list_command(self):
+        res = self._run("list")
+        self.assertEqual(res.returncode, 0, msg=res.stderr)
+        self.assertIn("ctx", res.stdout)
+        self.assertIn("card", res.stdout)
+        self.assertIn("srt", res.stdout)
+
+    def test_ctx_stats_only(self):
+        res = self._run("ctx", "examples", "--stats-only", "--budget", "5000")
+        self.assertEqual(res.returncode, 0, msg=res.stderr)
+        self.assertIn("Context Pack Summary", res.stdout)
+
+    def test_srt_check(self):
+        res = self._run("srt", "check", "examples/sample_en.srt")
+        self.assertEqual(res.returncode, 0, msg=res.stderr)
+        self.assertIn("cues", res.stdout.lower())
+
+    def test_card_help(self):
+        res = self._run("card", "--help")
+        self.assertEqual(res.returncode, 0, msg=res.stderr)
+        self.assertIn("--port", res.stdout)
+
+
+if __name__ == "__main__":
+    unittest.main()

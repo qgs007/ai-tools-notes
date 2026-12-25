@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Visual Cards Studio — Local Code, AI Chat &amp; Markdown Card Generator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">&#9635;</div>
+      <div>
+        <h1 data-i18n="appTitle">Visual Cards Studio</h1>
+        <p data-i18n="appSubtitle">100% local &amp; privacy-first — zero uploads, zero CDN</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="seg-btn active" data-lang="en">EN</button>
+        <button type="button" class="seg-btn" data-lang="zh">中文</button>
+      </div>
+      <button type="button" class="btn secondary" id="btnCopySvg" data-i18n="copySvg">Copy SVG</button>
+      <button type="button" class="btn secondary" id="btnDownloadSvg" data-i18n="downloadSvg">Export SVG</button>
+      <button type="button" class="btn primary" id="btnDownloadPng" data-i18n="downloadPng">Export PNG (2x)</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="sidebar">
+      <section class="group">
+        <label class="group-label" data-i18n="modeLabel">Card Mode</label>
+        <div class="segmented" id="modeSwitch">
+          <button type="button" class="seg-btn active" data-mode="code" data-i18n="modeCode">Code</button>
+          <button type="button" class="seg-btn" data-mode="chat" data-i18n="modeChat">AI Chat</button>
+          <button type="button" class="seg-btn" data-mode="markdown" data-i18n="modeMarkdown">Markdown</button>
+        </div>
+      </section>
+
+      <section class="group">
+        <div class="row-between">
+          <label class="group-label" for="contentInput" data-i18n="contentLabel">Content</label>
+          <button type="button" class="link-btn" id="btnLoadSample" data-i18n="loadSample">Load sample</button>
+        </div>
+        <textarea id="contentInput" spellcheck="false" rows="10"></textarea>
+        <p class="hint" id="modeHint"></p>
+      </section>
+
+      <section class="group" id="langGroup">
+        <label class="group-label" for="codeLangSelect" data-i18n="syntaxLabel">Syntax Language</label>
+        <select id="codeLangSelect">
+          <option value="python">Python</option>
+          <option value="javascript">JavaScript / TypeScript</option>
+          <option value="go">Go</option>
+          <option value="rust">Rust</option>
+          <option value="bash">Bash / Shell</option>
+          <option value="json">JSON</option>
+          <option value="sql">SQL</option>
+          <option value="html">HTML / CSS</option>
+        </select>
+      </section>
+
+      <section class="group">
+        <label class="group-label" data-i18n="themeLabel">Theme (8)</label>
+        <div class="theme-grid" id="themeGrid"></div>
+      </section>
+
+      <section class="group grid-2">
+        <div>
+          <label class="group-label" for="aspectSelect" data-i18n="aspectLabel">Aspect Ratio</label>
+          <select id="aspectSelect">
+            <option value="auto">Auto</option>
+            <option value="1:1">1:1 Square</option>
+            <option value="3:4">3:4 Portrait</option>
+            <option value="16:9">16:9 Wide</option>
+          </select>
+        </div>
+        <div>
+          <label class="group-label" for="chromeSelect" data-i18n="chromeLabel">Window Style</label>
+          <select id="chromeSelect">
+            <option value="macos">macOS Dots</option>
+            <option value="minimal">Minimal Bar</option>
+            <option value="none">Borderless</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="group grid-2">
+        <div>
+          <label class="group-label" for="titleInput" data-i18n="titleLabel">Window Title</label>
+          <input type="text" id="titleInput" value="snippet.py" placeholder="snippet.py">
+        </div>
+        <div>
+          <label class="group-label" for="watermarkInput" data-i18n="watermarkLabel">Watermark</label>
+          <input type="text" id="watermarkInput" value="ai-tools-notes" placeholder="@handle">
+        </div>
+      </section>
+
+      <section class="group sliders">
+        <div class="slider-row">
+          <div class="row-between">
+            <label for="paddingRange" data-i18n="paddingLabel">Padding</label>
+            <span id="paddingVal">48px</span>
+          </div>
+          <input type="range" id="paddingRange" min="20" max="96" value="48">
+        </div>
+        <div class="slider-row">
+          <div class="row-between">
+            <label for="fontSizeRange" data-i18n="fontSizeLabel">Font Size</label>
+            <span id="fontSizeVal">15px</span>
+          </div>
+          <input type="range" id="fontSizeRange" min="12" max="24" value="15">
+        </div>
+        <div class="slider-row">
+          <div class="row-between">
+            <label for="radiusRange" data-i18n="radiusLabel">Corner Radius</label>
+            <span id="radiusVal">16px</span>
+          </div>
+          <input type="range" id="radiusRange" min="0" max="32" value="16">
+        </div>
+      </section>
+
+      <section class="group toggle-row" id="lineNumGroup">
+        <label for="lineNumbersToggle" data-i18n="lineNumbersLabel">Show line numbers</label>
+        <input type="checkbox" id="lineNumbersToggle" checked>
+      </section>
+    </aside>
+
+    <section class="stage-wrap">
+      <div class="stage-meta">
+        <span id="dimensionBadge">0 × 0 px</span>
+        <span id="statusToast" class="toast" aria-live="polite"></span>
+      </div>
+      <div class="stage">
+        <div id="previewMount" class="preview-mount"></div>
+      </div>
+      <footer class="stage-footer">
+        <span data-i18n="privacyNote">Rendered as pure SVG locally in your browser. PNG export uses 2x Canvas with zero network requests.</span>
+      </footer>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

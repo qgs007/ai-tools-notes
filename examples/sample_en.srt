@@ -1,0 +1,15 @@
+1
+00:00:00,500 --> 00:00:03,200
+Welcome to the zero-dependency AI toolkit.
+
+2
+00:00:03,400 --> 00:00:07,000
+Pack your repository context safely, with automatic secret redaction.
+
+3
+00:00:07,300 --> 00:00:10,400
+Generate crisp code and AI chat cards right inside your browser.
+
+4
+00:00:10,600 --> 00:00:14,100
+Convert, split, sync, and merge bilingual subtitles offline in seconds.
