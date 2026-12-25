@@ -22,9 +22,9 @@
         "Node name for S&R": "Note"
       },
       "widgets_values": [
-        "Wan First-Last-Frame to Video (FLF2V)\nModels / 所需模型:\n- models/diffusion_models/wan2.1_flf2v_720p_14B_fp8_e4m3fn.safetensors\n- models/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors (type: wan)\n- models/vae/wan_2.1_vae.safetensors\n- models/clip_vision/clip_vision_h.safetensors\nUsage: Provide start_frame.png and end_frame.png; Wan smoothly interpolates the transition.\nTip: Keep consistent lighting/framing between both images for seamless morphing."
+        "Wan First-Last-Frame to Video (FLF2V)\nModels:\n- models/diffusion_models/wan2.1_flf2v_720p_14B_fp8_e4m3fn.safetensors\n- models/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors (type: wan)\n- models/vae/wan_2.1_vae.safetensors\n- models/clip_vision/clip_vision_h.safetensors\nUsage: Provide start_frame.png and end_frame.png; Wan smoothly interpolates the transition.\nTip: Keep consistent lighting/framing between both images for seamless morphing."
       ],
-      "title": "Workflow Guide / 使用说明"
+      "title": "Workflow Guide"
     },
     {
       "id": 2,
@@ -199,7 +199,7 @@
         "start_frame.png",
         "image"
       ],
-      "title": "Start Frame (首帧)"
+      "title": "Start Frame"
     },
     {
       "id": 7,
@@ -240,7 +240,7 @@
         "end_frame.png",
         "image"
       ],
-      "title": "End Frame (尾帧)"
+      "title": "End Frame"
     },
     {
       "id": 8,

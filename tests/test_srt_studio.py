@@ -70,12 +70,12 @@ class TestSrtStudio(unittest.TestCase):
 
     def test_merge_bilingual(self):
         en = srt.load_subtitles(REPO_ROOT / "examples" / "sample_en.srt")
-        zh = srt.load_subtitles(REPO_ROOT / "examples" / "sample_zh.srt")
-        merged = srt.merge_bilingual(en, zh, order="primary-top")
+        es = srt.load_subtitles(REPO_ROOT / "examples" / "sample_es.srt")
+        merged = srt.merge_bilingual(en, es, order="primary-top")
         self.assertEqual(len(merged), len(en))
         self.assertIn("\n", merged[0].text)
         self.assertTrue(merged[0].text.startswith("Welcome"))
-        self.assertIn("欢迎使用", merged[0].text)
+        self.assertIn("Bienvenido", merged[0].text)
 
     def test_check_cues_all_rules(self):
         cues = [

@@ -22,9 +22,9 @@
         "Node name for S&R": "Note"
       },
       "widgets_values": [
-        "Qwen-Image-Edit Instruction-Driven Image-to-Image (指令式图生图 / 改图)\nModels / 所需模型:\n- models/diffusion_models/qwen_image_edit_fp8_e4m3fn.safetensors\n- models/text_encoders/qwen_2.5_vl_7b_fp8_scaled.safetensors (type: qwen_image)\n- models/vae/qwen_image_vae.safetensors\nUsage: Load source image, write a plain Chinese/English edit instruction (change background, outfit, text, lighting)."
+        "Qwen-Image-Edit Instruction-Driven Image-to-Image\nModels:\n- models/diffusion_models/qwen_image_edit_fp8_e4m3fn.safetensors\n- models/text_encoders/qwen_2.5_vl_7b_fp8_scaled.safetensors (type: qwen_image)\n- models/vae/qwen_image_vae.safetensors\nUsage: Load source image, write a plain Chinese/English edit instruction (change background, outfit, text, lighting)."
       ],
-      "title": "Workflow Guide / 使用说明"
+      "title": "Workflow Guide"
     },
     {
       "id": 2,
@@ -167,7 +167,7 @@
         "input.png",
         "image"
       ],
-      "title": "Source Image (原图)"
+      "title": "Source Image"
     },
     {
       "id": 6,

@@ -1,85 +1,85 @@
 # ai-tools-notes
 
-平时自己折腾 AI 和写代码攒下来的一些 ComfyUI 工作流和日常小脚本，放 GitHub 上方便换电脑或者重装系统后直接拉下来用，顺手整理了一下分类，觉得有用的话自取。
+A bunch of ComfyUI workflows and small Python/browser scripts I keep putting together for AI and coding stuff. Mainly threw them on GitHub so I don't lose them when I reinstall Windows, and figured I'd leave the repo public in case someone else finds them useful.
 
-Python 工具只用了标准库，没装第三方包；网页卡片工具也不依赖外部 CDN，下载下来双点打开就能用。
+All the Python tools use the standard library only (nothing to `pip install`), and the card maker runs completely locally in the browser with no external CDNs.
 
-## 里面有什么
+## What's in here
 
-### 常用 / AI 小工具
+### AI & everyday tools
 
-- **`tools/ctxpack/`（`aitools ctx`）** — 把项目代码打包喂给大模型时用的。会自动跳过 `.gitignore` 里的东西、粗略算下 token 数、顺手把看起来像密钥的值打码，支持导出 Markdown / XML / JSON 或者生成一个简单的 HTML 统计页。
-- **`tools/card-studio/`（`aitools card`）** — 纯前端的代码 / AI 对话 / Markdown 转图片卡片工具，纯 SVG 渲染，能导出 2 倍 PNG，不用担心代码贴到别人网站上。
-  - 在线地址：https://qgs007.github.io/ai-tools-notes/
-- **`tools/srt-tool/`（`aitools srt`）** — 处理字幕用的。SRT / VTT / ASS 互转、长句按标点切开、整体平移或变速、双语字幕合并、顺便查一下重叠/太快/超长行，还能导一个本地 HTML 页面方便校对。
+- **`tools/ctxpack/` (`aitools ctx`)** — Packs a project folder into Markdown, XML, or JSON so it's easier to paste into an LLM. Skips `.gitignore` entries, gives a rough token count, masks obvious-looking keys/tokens, and can dump a quick HTML breakdown page.
+- **`tools/card-studio/` (`aitools card`)** — Offline code, AI chat, and Markdown card generator. Renders pure SVG and exports 2x PNG locally so you don't have to paste snippets into random web apps.
+  - Live page: https://qgs007.github.io/ai-tools-notes/
+- **`tools/srt-tool/` (`aitools srt`)** — Subtitle helper for SRT / VTT / ASS. Convert formats, split long lines on punctuation, shift or rescale timing, merge bilingual tracks, run quick checks (overlaps, fast reading speed, long lines), and export an HTML proofreading page.
 
-### 代码小工具
+### Code & dev helpers
 
-- **`tools/code-stats/`（`aitools stats`）** — 数代码行、注释行、空行；顺便用 Python 自带的 `ast` 查一下哪些函数写太长、嵌套太深或者参数太多，还能把代码里的 `TODO`/`FIXME` 捞出来。
-- **`tools/env-kit/`（`aitools cfg`）** — 折腾配置文件用的。支持 JSON / `.env` / INI / TOML 对比差异、把 `.env` 脱敏成 `.env.example`、检查有没有漏填变量、格式互转，以及校验美化 JSON。
-- **`tools/release-helper/`（`aitools rel`）** — 校验一下 Conventional Commits 格式、按类型自动拼一份简单的 Markdown 更新日志，或者改一下 `pyproject.toml` / `package.json` / `__init__.py` 的版本号。
+- **`tools/code-stats/` (`aitools stats`)** — Counts code/comment/blank lines across common languages, uses Python's `ast` to spot long or deeply nested functions, and greps `TODO` / `FIXME` / `HACK` / `XXX` comments.
+- **`tools/env-kit/` (`aitools cfg`)** — Small helper for JSON / `.env` / INI / TOML files: structural diff, generating a masked `.env.example`, checking for missing or empty env keys, converting between formats, and formatting JSON.
+- **`tools/release-helper/` (`aitools rel`)** — Checks Conventional Commit messages, groups commit lines into a plain Markdown changelog, and bumps SemVer strings in `pyproject.toml`, `package.json`, or `__init__.py`.
 
-### ComfyUI 工作流
+### ComfyUI workflows
 
-除了根目录最初传的那个 SDXL 人像工作流 [`workflow.json`](workflow.json)（没动它），后面又按场景补了 12 个常用的，放在 [`workflows/`](workflows/) 下面：
+The original SDXL portrait workflow ([`workflow.json`](workflow.json)) is still right at the root untouched. I added 12 more under [`workflows/`](workflows/) grouped by what they do:
 
-- `workflows/video/` — Qwen 提示词 + Wan2.1 文生视频、Wan2.1 图生视频、首尾帧过渡（FLF2V）、LTX-Video 轻量文生视频
-- `workflows/t2i/` — Qwen-Image 文生图（中文排版不错）、Flux.1-dev、SDXL Base + Refiner
-- `workflows/i2i/` — Qwen-Image-Edit 指令改图、SDXL 图生图风格迁移、SDXL 局部重绘（Inpaint）
-- `workflows/upscale-control/` — 4x-UltraSharp 超分放大 + 低重绘细节抛光、ControlNet Canny 电商产品换背景
+- `workflows/video/` — Qwen-style prompt + Wan2.1 T2V, Wan2.1 I2V (480p), first/last frame (FLF2V), and LTX-Video
+- `workflows/t2i/` — Qwen-Image (good with text/posters), Flux.1-dev, and SDXL Base + Refiner
+- `workflows/i2i/` — Qwen-Image-Edit instruction editing, SDXL img2img restyle, and SDXL inpaint
+- `workflows/upscale-control/` — 4x-UltraSharp upscale + low-denoise polish, and ControlNet Canny for product shots
 
-每个工作流需要的模型名字、存放路径和显存参考都写在 [`workflows/README.md`](workflows/README.md) 里了，画布里也塞了 `Note` 节点。
+Check [`workflows/README.md`](workflows/README.md) for the exact model filenames and which `ComfyUI/models/...` folders they go into.
 
-## 怎么用
+## Running things
 
-最简单直接克隆下来用 `python -m aitools` 调，也可以单个脚本拷走单独跑：
+Clone it and run through `python -m aitools` (or just copy out whichever single script you want):
 
 ```bash
 git clone https://github.com/qgs007/ai-tools-notes.git
 cd ai-tools-notes
 
-# 看一下有哪些工具
+# see all tools
 python -m aitools list
 
-# 看个项目的 token 大概多少（默认会脱敏）
+# rough token check for a repo (redacts common secret patterns by default)
 python -m aitools ctx . --stats-only --budget 128000
 
-# 本地起一个网页卡片工具
+# open the card maker locally
 python -m aitools card --open
 
-# 字幕检查 / 双语合并
+# subtitle check & bilingual merge
 python -m aitools srt check examples/sample_en.srt
-python -m aitools srt merge examples/sample_en.srt examples/sample_zh.srt -o out.ass --format ass
+python -m aitools srt merge examples/sample_en.srt examples/sample_es.srt -o out.ass --format ass
 
-# 统计代码行数 & 查 Python 复杂函数
+# line counts & python complexity check
 python -m aitools stats . --complexity
 
-# 列出所有 ComfyUI 工作流
+# list all comfyui workflow json files
 python -m aitools wf
 ```
 
-如果想直接敲 `aitools` 命令，可以 `pip install -e .` 装一下（没外部依赖）。
+If you want `aitools` on your PATH: `pip install -e .` (still zero external dependencies).
 
-跑测试：
+Tests:
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-## 说明 & 一些小问题
+## Notes & rough edges
 
-- 主要是在 Windows + Python 3.12 上自己边写边试的，CI 里顺便挂了 Linux 跑一遍，不过有些边界情况肯定还没踩完。
-- `ctxpack` 的 token 估算就是个经验公式（中文按 1.5 字/token、英文按 4 字符/token），拿来看个大概够用，别当精准计费算。
-- 密钥脱敏也是正则匹配，肯定不能保证 100% 拦住所有写法，往外面发代码之前自己还是扫一眼比较稳。
-- 卡片工具目前只有 8 套主题，浅色主题就一个 `Paper`，以后用到了再加。
-- 仓库里只放工作流 json，模型权重太大了就不往 GitHub 传了。
+- Mostly written and tested on Windows with Python 3.12 (GitHub Actions also runs the tests on Ubuntu).
+- Token counting in `ctxpack` is just a rough heuristic (chars / 4 for ASCII, chars / 1.5 for CJK) — fine for ballpark checks, not exact billing.
+- Secret redaction is regex-based, so still glance over output before sharing anything sensitive.
+- `card-studio` only has 8 themes right now and just one light theme (`Paper`). Good enough for my own posts for now.
+- Model weights aren't stored in this repo, only the workflow JSONs.
 
-## 后面想到再补的
+## Stuff I might add later
 
-- [ ] 卡片工具再加几套浅色主题，加个背景图拖拽
-- [ ] 字幕工具支持直接按视频 fps 算时间偏移
-- [ ] 再补几个常用 ComfyUI 抠图 / 扩图工作流
-- [ ] `ctxpack` 支持直接写剪贴板（省得再重定向文件）
+- [ ] A couple more light themes and background image drag-and-drop in `card-studio`
+- [ ] FPS-based offset helper in `srt-tool`
+- [ ] Background removal / outpainting workflows in ComfyUI
+- [ ] Direct clipboard copy option in `ctxpack`
 
 ## License
 

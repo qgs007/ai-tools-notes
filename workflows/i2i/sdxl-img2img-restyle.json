@@ -22,9 +22,9 @@
         "Node name for S&R": "Note"
       },
       "widgets_values": [
-        "SDXL General Image-to-Image & Style Transfer (通用图生图/风格迁移)\nModel / 所需模型: models/checkpoints/sd_xl_base_1.0.safetensors\nTip: Tune KSampler denoise strength:\n- 0.25-0.40: subtle polish / light retouch\n- 0.50-0.65: style transfer while preserving layout (default 0.55)\n- 0.70-0.85: heavy creative reinterpretation"
+        "SDXL General Image-to-Image & Style Transfer\nModel: models/checkpoints/sd_xl_base_1.0.safetensors\nTip: Tune KSampler denoise strength:\n- 0.25-0.40: subtle polish / light retouch\n- 0.50-0.65: style transfer while preserving layout (default 0.55)\n- 0.70-0.85: heavy creative reinterpretation"
       ],
-      "title": "Workflow Guide / 使用说明"
+      "title": "Workflow Guide"
     },
     {
       "id": 2,

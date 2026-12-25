@@ -20,7 +20,7 @@ class TestWebAssets(unittest.TestCase):
         css = css_path.read_text(encoding="utf-8")
         js = js_path.read_text(encoding="utf-8")
 
-        self.assertIn('lang="zh-CN"', html)
+        self.assertIn('lang="en"', html)
         self.assertIn('href="styles.css"', html)
         self.assertIn('src="app.js"', html)
         self.assertNotIn("data-lang", html)

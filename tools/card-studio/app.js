@@ -2,16 +2,16 @@
   "use strict";
 
   const HINTS = {
-    code: "直接贴代码就行，内置了简单的语法高亮。",
-    chat: "每条对话用 用户:/助手: 或者 User:/AI: 开头，会自动分气泡。",
-    markdown: "支持 # 标题、## 二级标题、- 列表、> 引用、**加粗** 和 `行内代码`。",
+    code: "Paste any code snippet. Built-in highlighter runs locally.",
+    chat: "Start each turn with User: / AI: (or Assistant:) to split bubbles.",
+    markdown: "Supports # heading, ## subheading, - list, > quote, **bold**, and `inline code`.",
   };
 
   const MSGS = {
-    copied: "已复制 SVG",
-    exportedSvg: "已下载 visual-card.svg",
-    exportedPng: "已导出 visual-card.png",
-    copyFallback: "浏览器没给剪贴板权限，点下载 SVG 就行。",
+    copied: "SVG copied",
+    exportedSvg: "Downloaded visual-card.svg",
+    exportedPng: "Exported visual-card.png",
+    copyFallback: "Clipboard blocked — use Download SVG instead.",
   };
 
   const THEMES = [
@@ -214,7 +214,7 @@
         "    other = len(text) - cjk",
         "    return max(1, round(cjk / 1.5 + other / 4.0))",
         "",
-        "print(estimate_tokens('Hello 开源工具箱'))",
+        "print(estimate_tokens('Hello ai-tools-notes'))",
       ].join("\n"),
     },
     chat: {
@@ -223,8 +223,8 @@
       content: [
         "User: How do I safely share a repo with an LLM?",
         "AI: Use ctxpack to respect .gitignore, estimate tokens with a budget check, and redact secrets locally before pasting.",
-        "用户: 支持离线生成高清卡片吗？",
-        "助手: 完全支持！纯 SVG 渲染 + 2 倍 Canvas 导出 PNG，零上传、零 CDN。",
+        "User: Does PNG export work offline too?",
+        "AI: Yes — pure SVG rendering drawn onto a 2x Canvas, zero uploads or CDNs.",
       ].join("\n"),
     },
     markdown: {
@@ -452,12 +452,12 @@
   function parseChatMessages(raw) {
     const messages = [];
     const lines = raw.split("\n");
-    const roleRe = /^(user|ai|assistant|system|用户|助手|系统)\s*[:：]\s*(.*)$/i;
+    const roleRe = /^(user|ai|assistant|system)\s*[:]\s*(.*)$/i;
     for (const line of lines) {
       const m = line.match(roleRe);
       if (m) {
         const rawRole = m[1].toLowerCase();
-        const isUser = rawRole === "user" || rawRole === "用户";
+        const isUser = rawRole === "user";
         messages.push({ role: isUser ? "user" : "ai", label: m[1], text: m[2] });
       } else if (line.trim()) {
         if (messages.length === 0) {

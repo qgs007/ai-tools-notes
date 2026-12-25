@@ -22,9 +22,9 @@
         "Node name for S&R": "Note"
       },
       "widgets_values": [
-        "SDXL Inpainting (局部重绘 / 换装 / 换背景)\nModel / 所需模型: models/checkpoints/sd_xl_base_1.0.safetensors (or SDXL Inpainting checkpoint)\nUsage: Right-click LoadImage → Open in MaskEditor, paint the region to replace, then adjust prompt & run."
+        "SDXL Inpainting (object / outfit / background replace)\nModel: models/checkpoints/sd_xl_base_1.0.safetensors (or SDXL Inpainting checkpoint)\nUsage: Right-click LoadImage → Open in MaskEditor, paint the region to replace, then adjust prompt & run."
       ],
-      "title": "Workflow Guide / 使用说明"
+      "title": "Workflow Guide"
     },
     {
       "id": 2,

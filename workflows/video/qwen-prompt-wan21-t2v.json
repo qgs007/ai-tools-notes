@@ -22,9 +22,9 @@
         "Node name for S&R": "Note"
       },
       "widgets_values": [
-        "Qwen Prompt Expansion + Wan2.1 Text-to-Video (T2V)\nModels / 所需模型:\n- models/diffusion_models/wan2.1_t2v_1.3B_bf16.safetensors\n- models/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors (type: wan)\n- models/vae/wan_2.1_vae.safetensors\nTip: Use Qwen2.5/Qwen3 to expand prompts using: [Subject + Action + Scene + Camera + Lighting + Style].\nVRAM: ~8-12GB for 1.3B (832x480, 81 frames @ 16fps ≈ 5s)."
+        "Qwen Prompt Expansion + Wan2.1 Text-to-Video (T2V)\nModels:\n- models/diffusion_models/wan2.1_t2v_1.3B_bf16.safetensors\n- models/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors (type: wan)\n- models/vae/wan_2.1_vae.safetensors\nTip: Use Qwen2.5/Qwen3 to expand prompts using: [Subject + Action + Scene + Camera + Lighting + Style].\nVRAM: ~8-12GB for 1.3B (832x480, 81 frames @ 16fps ≈ 5s)."
       ],
-      "title": "Workflow Guide / 使用说明"
+      "title": "Workflow Guide"
     },
     {
       "id": 2,

@@ -22,9 +22,9 @@
         "Node name for S&R": "Note"
       },
       "widgets_values": [
-        "LTX-Video Fast Text-to-Video (轻量高速文生视频)\nModels / 所需模型:\n- models/checkpoints/ltx-video-2b-v0.9.5.safetensors\n- models/text_encoders/t5xxl_fp8_e4m3fn.safetensors (type: ltxv)\nVRAM: ~6-10GB (great for fast prototyping at 768x512, 97 frames @ 24fps ≈ 4s)."
+        "LTX-Video Fast Text-to-Video\nModels:\n- models/checkpoints/ltx-video-2b-v0.9.5.safetensors\n- models/text_encoders/t5xxl_fp8_e4m3fn.safetensors (type: ltxv)\nVRAM: ~6-10GB (great for fast prototyping at 768x512, 97 frames @ 24fps ≈ 4s)."
       ],
-      "title": "Workflow Guide / 使用说明"
+      "title": "Workflow Guide"
     },
     {
       "id": 2,

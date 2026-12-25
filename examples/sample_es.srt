@@ -1,0 +1,15 @@
+1
+00:00:00,500 --> 00:00:03,200
+Bienvenido al kit de herramientas de IA sin dependencias.
+
+2
+00:00:03,400 --> 00:00:07,000
+Empaqueta tu repositorio de forma segura ocultando claves.
+
+3
+00:00:07,300 --> 00:00:10,400
+Genera tarjetas de codigo y chat directamente en tu navegador.
+
+4
+00:00:10,600 --> 00:00:14,100
+Convierte, divide y combina subtitulos bilingues sin conexion.

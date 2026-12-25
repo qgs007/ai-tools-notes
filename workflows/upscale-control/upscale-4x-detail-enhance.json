@@ -22,9 +22,9 @@
         "Node name for S&R": "Note"
       },
       "widgets_values": [
-        "4x-UltraSharp Upscale + Latent Detail Enhance (高清超分放大 + 细节重绘)\nModels / 所需模型:\n- models/upscale_models/4x-UltraSharp.pth\n- models/checkpoints/sd_xl_base_1.0.safetensors\nPipeline: 4× upscale → downscale 0.5× (net 2× crisp image) → low-denoise (0.30) SDXL polish."
+        "4x-UltraSharp Upscale + Latent Detail Enhance\nModels:\n- models/upscale_models/4x-UltraSharp.pth\n- models/checkpoints/sd_xl_base_1.0.safetensors\nPipeline: 4× upscale → downscale 0.5× (net 2× crisp image) → low-denoise (0.30) SDXL polish."
       ],
-      "title": "Workflow Guide / 使用说明"
+      "title": "Workflow Guide"
     },
     {
       "id": 2,

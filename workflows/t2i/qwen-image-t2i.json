@@ -22,9 +22,9 @@
         "Node name for S&R": "Note"
       },
       "widgets_values": [
-        "Qwen-Image Text-to-Image (原生中文/英文排版文生图)\nModels / 所需模型:\n- models/diffusion_models/qwen_image_fp8_e4m3fn.safetensors\n- models/text_encoders/qwen_2.5_vl_7b_fp8_scaled.safetensors (type: qwen_image)\n- models/vae/qwen_image_vae.safetensors\nStrength: Exceptional Chinese & English text rendering inside posters, UI mockups, and product graphics.\nRecommended: 1328x1328 (1:1) or 1664x928 (16:9), AuraFlow shift 3.1, CFG 4.0, 30 steps."
+        "Qwen-Image Text-to-Image (typography & posters)\nModels:\n- models/diffusion_models/qwen_image_fp8_e4m3fn.safetensors\n- models/text_encoders/qwen_2.5_vl_7b_fp8_scaled.safetensors (type: qwen_image)\n- models/vae/qwen_image_vae.safetensors\nStrength: Exceptional Chinese & English text rendering inside posters, UI mockups, and product graphics.\nRecommended: 1328x1328 (1:1) or 1664x928 (16:9), AuraFlow shift 3.1, CFG 4.0, 30 steps."
       ],
-      "title": "Workflow Guide / 使用说明"
+      "title": "Workflow Guide"
     },
     {
       "id": 2,
@@ -199,7 +199,7 @@
         "Node name for S&R": "CLIPTextEncode"
       },
       "widgets_values": [
-        "Minimalist editorial coffee shop poster on warm cream paper, featuring bold clean Chinese typography \"早安咖啡\" and smaller English subtitle \"FRESH ROAST EVERY MORNING\", latte art top-down studio photo, soft daylight shadows, ultra crisp"
+        "Minimalist editorial coffee shop poster on warm cream paper, featuring bold clean headline \"MORNING COFFEE\" and smaller English subtitle \"FRESH ROAST EVERY MORNING\", latte art top-down studio photo, soft daylight shadows, ultra crisp"
       ],
       "title": "Positive Prompt (supports Chinese & English text)"
     },

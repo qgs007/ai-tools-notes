@@ -22,9 +22,9 @@
         "Node name for S&R": "Note"
       },
       "widgets_values": [
-        "Flux.1-dev Text-to-Image (高画质写实文生图)\nModels / 所需模型:\n- models/diffusion_models/flux1-dev-fp8.safetensors\n- models/text_encoders/clip_l.safetensors\n- models/text_encoders/t5xxl_fp8_e4m3fn.safetensors\n- models/vae/ae.safetensors\nRecommended: CFG 1.0 on KSampler + FluxGuidance 3.5, 20 steps, euler/simple."
+        "Flux.1-dev Text-to-Image\nModels:\n- models/diffusion_models/flux1-dev-fp8.safetensors\n- models/text_encoders/clip_l.safetensors\n- models/text_encoders/t5xxl_fp8_e4m3fn.safetensors\n- models/vae/ae.safetensors\nRecommended: CFG 1.0 on KSampler + FluxGuidance 3.5, 20 steps, euler/simple."
       ],
-      "title": "Workflow Guide / 使用说明"
+      "title": "Workflow Guide"
     },
     {
       "id": 2,

@@ -22,9 +22,9 @@
         "Node name for S&R": "Note"
       },
       "widgets_values": [
-        "Wan2.1 Image-to-Video (I2V 480P)\nModels / 所需模型:\n- models/diffusion_models/wan2.1_i2v_480p_14B_fp8_e4m3fn.safetensors\n- models/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors (type: wan)\n- models/vae/wan_2.1_vae.safetensors\n- models/clip_vision/clip_vision_h.safetensors\nUsage: Upload a start frame image in LoadImage, describe the motion in Positive Prompt.\nVRAM: ~16-24GB (fp8). Switch to 1.3B or GGUF for lower VRAM."
+        "Wan2.1 Image-to-Video (I2V 480P)\nModels:\n- models/diffusion_models/wan2.1_i2v_480p_14B_fp8_e4m3fn.safetensors\n- models/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors (type: wan)\n- models/vae/wan_2.1_vae.safetensors\n- models/clip_vision/clip_vision_h.safetensors\nUsage: Upload a start frame image in LoadImage, describe the motion in Positive Prompt.\nVRAM: ~16-24GB (fp8). Switch to 1.3B or GGUF for lower VRAM."
       ],
-      "title": "Workflow Guide / 使用说明"
+      "title": "Workflow Guide"
     },
     {
       "id": 2,

@@ -22,9 +22,9 @@
         "Node name for S&R": "Note"
       },
       "widgets_values": [
-        "ControlNet Canny Edge Control — E-Commerce Product Scene (线稿控图 / 电商产品换场景)\nModels / 所需模型:\n- models/checkpoints/sd_xl_base_1.0.safetensors\n- models/controlnet/control-lora-canny-rank256.safetensors\nUsage: Upload a product silhouette/photo; built-in Canny extracts crisp edges to preserve exact geometry while generating a new studio backdrop."
+        "ControlNet Canny Edge Control — Product Scene\nModels:\n- models/checkpoints/sd_xl_base_1.0.safetensors\n- models/controlnet/control-lora-canny-rank256.safetensors\nUsage: Upload a product silhouette/photo; built-in Canny extracts crisp edges to preserve exact geometry while generating a new studio backdrop."
       ],
-      "title": "Workflow Guide / 使用说明"
+      "title": "Workflow Guide"
     },
     {
       "id": 2,

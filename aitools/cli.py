@@ -48,18 +48,18 @@ def _load_module(name: str, path: Path):
 def _cmd_list() -> int:
     print(f"ai-tools-notes {__version__}")
     print()
-    print("常用 / AI 工具:")
-    print("  ctx    打包代码给大模型 + 粗略算 token + 打码密钥  (tools/ctxpack/ctxpack.py)")
-    print("  card   本地打开代码/对话卡片网页                  (tools/card-studio/)")
-    print("  srt    字幕转格式 / 断句 / 对齐 / 双语合并 / 检查 (tools/srt-tool/srt_studio.py)")
+    print("AI & everyday tools:")
+    print("  ctx    pack repo for LLMs, rough token count, mask keys  (tools/ctxpack/ctxpack.py)")
+    print("  card   open local code / chat card maker in browser      (tools/card-studio/)")
+    print("  srt    convert / split / shift / merge / check subtitles (tools/srt-tool/srt_studio.py)")
     print()
-    print("代码小工具:")
-    print("  stats  数代码行 + Python 复杂度 + 捞 TODO/FIXME   (tools/code-stats/code_stats.py)")
-    print("  cfg    JSON/.env/INI/TOML 对比、脱敏、校验、互转  (tools/env-kit/cfgkit.py)")
-    print("  rel    提交格式检查 / 生成更新日志 / 改版本号     (tools/release-helper/release_kit.py)")
+    print("Code helpers:")
+    print("  stats  LOC count, Python AST complexity, TODO finder     (tools/code-stats/code_stats.py)")
+    print("  cfg    JSON/.env/INI/TOML diff, template, check, convert (tools/env-kit/cfgkit.py)")
+    print("  rel    commit lint, changelog markdown, SemVer bump      (tools/release-helper/release_kit.py)")
     print()
-    print("ComfyUI 工作流:")
-    print("  wf     列出 workflows/ 和根目录里的所有工作流 json")
+    print("ComfyUI workflows:")
+    print("  wf     list all workflow JSONs in workflows/ and repo root")
     return 0
 
 
@@ -76,29 +76,29 @@ def _cmd_workflows() -> int:
             data = json.loads(wf_path.read_text(encoding="utf-8"))
             items.append((cat, f"workflows/{rel.as_posix()}", len(data.get("nodes", [])), len(data.get("links", []))))
     if not items:
-        print("没找到工作流 json 文件")
+        print("No workflow JSON files found.")
         return 0
     for cat, rel_str, n_nodes, n_links in items:
-        print(f"[{cat:<15}] {n_nodes:>2} 节点 / {n_links:>2} 连线  {rel_str}")
-    print(f"\n共 {len(items)} 个工作流文件，拖进 ComfyUI 就能打开。")
+        print(f"[{cat:<15}] {n_nodes:>2} nodes / {n_links:>2} links  {rel_str}")
+    print(f"\n{len(items)} workflow files total. Drag any file into ComfyUI to open it.")
     return 0
 
 
 def _cmd_card(argv: Sequence[str]) -> int:
-    parser = argparse.ArgumentParser(prog="aitools card", description="本地起一个静态服务打开卡片工具")
+    parser = argparse.ArgumentParser(prog="aitools card", description="Serve the local card maker page.")
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--open", action="store_true")
     args = parser.parse_args(argv)
 
     if not CARD_DIR.is_dir():
-        print(f"找不到目录: {CARD_DIR}", file=sys.stderr)
+        print(f"Directory not found: {CARD_DIR}", file=sys.stderr)
         return 1
 
     handler = partial(SimpleHTTPRequestHandler, directory=str(CARD_DIR))
     server = ThreadingHTTPServer((args.host, args.port), handler)
     url = f"http://{args.host}:{args.port}/"
-    print(f"已启动: {url} (Ctrl+C 退出)")
+    print(f"Serving at {url} (Ctrl+C to stop)")
     if args.open:
         webbrowser.open(url)
     try:
@@ -114,7 +114,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     _configure_utf8_stdio()
     args = list(sys.argv[1:] if argv is None else argv)
     if not args or args[0] in ("-h", "--help"):
-        print("用法: aitools {list,ctx,card,srt,stats,cfg,rel,wf} [参数...]")
+        print("usage: aitools {list,ctx,card,srt,stats,cfg,rel,wf} [args...]")
         return 0
 
     cmd, rest = args[0], args[1:]
@@ -138,7 +138,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     if cmd == "rel":
         return _load_module("aitools_release_kit", RELEASE_KIT_PATH).main(rest)
 
-    print(f"未知子命令: {cmd!r}，跑一下 `python -m aitools list` 看看", file=sys.stderr)
+    print(f"Unknown command: {cmd!r}. Try `python -m aitools list`.", file=sys.stderr)
     return 2
 
 

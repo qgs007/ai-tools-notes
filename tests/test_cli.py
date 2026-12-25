@@ -51,7 +51,7 @@ class TestUnifiedCLI(unittest.TestCase):
         self.assertEqual(res.returncode, 0, msg=res.stderr)
         self.assertIn("qwen-image-t2i.json", res.stdout)
         self.assertIn("qwen-prompt-wan21-t2v.json", res.stdout)
-        self.assertIn("共 13 个工作流文件", res.stdout)
+        self.assertIn("13 workflow files total", res.stdout)
 
     def test_stats_command(self):
         res = self._run("stats", "examples", "--todos")

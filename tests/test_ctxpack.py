@@ -26,7 +26,7 @@ class TestCtxpack(unittest.TestCase):
     def test_estimate_tokens_ascii_and_cjk(self):
         self.assertEqual(ctxpack.estimate_tokens(""), 0)
         ascii_tok = ctxpack.estimate_tokens("a" * 40)
-        cjk_tok = ctxpack.estimate_tokens("汉" * 15)
+        cjk_tok = ctxpack.estimate_tokens("\u4e00" * 15)
         self.assertEqual(ascii_tok, 10)
         self.assertEqual(cjk_tok, 10)
 
@@ -67,7 +67,7 @@ class TestCtxpack(unittest.TestCase):
             (root / "package-lock.json").write_text('{"lock": true}', encoding="utf-8")
 
             secret_val = "s" + "k-" + ("Q1w2E3r4" * 4)
-            (root / "notes.md").write_text(f"token: {secret_val}\n中文说明\n", encoding="utf-8")
+            (root / "notes.md").write_text(f"token: {secret_val}\nextra notes\n", encoding="utf-8")
 
             result = ctxpack.pack_directory(root)
             paths = {e.rel_path for e in result.files}

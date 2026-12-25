@@ -22,9 +22,9 @@
         "Node name for S&R": "Note"
       },
       "widgets_values": [
-        "SDXL Base + Refiner Two-Stage Text-to-Image (经典两阶段写实文生图)\nModels / 所需模型:\n- models/checkpoints/sd_xl_base_1.0.safetensors\n- models/checkpoints/sd_xl_refiner_1.0.safetensors\nPipeline: Base runs steps 0→20 (with leftover noise), Refiner finishes steps 20→25 for sharper skin/texture."
+        "SDXL Base + Refiner Two-Stage Text-to-Image\nModels:\n- models/checkpoints/sd_xl_base_1.0.safetensors\n- models/checkpoints/sd_xl_refiner_1.0.safetensors\nPipeline: Base runs steps 0→20 (with leftover noise), Refiner finishes steps 20→25 for sharper skin/texture."
       ],
-      "title": "Workflow Guide / 使用说明"
+      "title": "Workflow Guide"
     },
     {
       "id": 2,
