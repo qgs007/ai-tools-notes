@@ -1,0 +1,5 @@
+feat(cli): add unified code metrics command
+fix(cfgkit): preserve comments when generating env templates
+perf(ctxpack): skip ignored subdirectories early during traversal
+docs(workflows): add model folder placement table for Wan2.1 and Qwen-Image
+feat(api)!: switch default output format to structured JSON v2

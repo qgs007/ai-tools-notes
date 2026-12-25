@@ -14,11 +14,26 @@ A **zero-dependency, privacy-first** collection of practical tools and workflows
 
 ## Tool Categories
 
+### AI & Creator Tools
+
 | # | Category | What it solves | Entry | Docs |
 | - | -------- | -------------- | ----- | ---- |
 | **01** | **AI Context Packer (`ctxpack`)** | Pack a codebase into LLM-ready Markdown/XML/JSON, estimate CJK-aware token budgets, and auto-redact leaked secrets | `python -m aitools ctx` | [README](tools/01-ai-context/README.md) |
 | **02** | **Visual Cards Studio (Web)** | Turn code snippets, AI chat transcripts, or Markdown notes into crisp SVG / 2× PNG cards completely offline | [Live Studio](https://qgs007.github.io/ai-tools-notes/) / `aitools card` | [README](tools/02-visual-cards/README.md) |
 | **03** | **Smart Subtitle Studio (`srt_studio`)** | Convert SRT/VTT/ASS, smart-split long lines, shift/scale timing, merge bilingual tracks, run QA checks, and preview in HTML | `python -m aitools srt` | [README](tools/03-subtitle-studio/README.md) |
+
+### Code & Developer Tools
+
+| # | Category | What it solves | Entry | Docs |
+| - | -------- | -------------- | ----- | ---- |
+| **04** | **Code Metrics (`code_stats`)** | Multi-language LOC counter, Python AST complexity/length/args analyzer, and `TODO`/`FIXME` tech-debt scanner | `python -m aitools stats` | [README](tools/04-code-metrics/README.md) |
+| **05** | **Config & `.env` Toolkit (`cfgkit`)** | Deep diff JSON/`.env`/INI/TOML, sanitize `.env.example`, check missing keys, convert formats, and validate/format JSON | `python -m aitools cfg` | [README](tools/05-config-toolkit/README.md) |
+| **06** | **Git & Release Kit (`release_kit`)** | Lint Conventional Commits, generate grouped Markdown changelogs, and bump SemVer in `pyproject.toml`/`package.json`/`__init__.py` | `python -m aitools rel` | [README](tools/06-git-release-kit/README.md) |
+
+### ComfyUI Workflows
+
+| # | Category | What it solves | Entry | Docs |
+| - | -------- | -------------- | ----- | ---- |
 | **WF** | **ComfyUI Workflows (12+)** | Ready-to-load workflows for **Video** (Qwen/Wan2.1 T2V, I2V, FLF2V, LTX-Video), **T2I** (Qwen-Image, Flux.1, SDXL Refiner), **I2I** (Qwen-Image-Edit, Img2Img, Inpaint), and **Upscale / ControlNet** + original `workflow.json` | `python -m aitools wf` | [README](workflows/README.md) |
 
 ---
@@ -29,7 +44,7 @@ A **zero-dependency, privacy-first** collection of practical tools and workflows
 git clone https://github.com/qgs007/ai-tools-notes.git
 cd ai-tools-notes
 
-# List all categorized tools
+# List all categorized tools and workflows
 python -m aitools list
 
 # 01 — Inspect token budget of any repo (redacts secrets by default)
@@ -43,6 +58,20 @@ python -m aitools card --open
 python -m aitools srt check examples/sample_en.srt
 python -m aitools srt merge examples/sample_en.srt examples/sample_zh.srt -o bilingual.ass --format ass
 python -m aitools srt preview examples/sample_en.srt -o preview.html
+
+# 04 — Code metrics, Python complexity hotspots & TODO scan
+python -m aitools stats . --complexity --todos
+
+# 05 — Config diff, .env sanitization & format conversion
+python -m aitools cfg env-template .env -o .env.example
+python -m aitools cfg convert pyproject.toml --to json
+
+# 06 — Lint commits, build changelog & calculate next SemVer
+python -m aitools rel lint-msg examples/sample_commits.txt --file
+python -m aitools rel changelog --from-file examples/sample_commits.txt --version v1.1.0
+
+# WF — List all categorized ComfyUI workflows
+python -m aitools wf
 ```
 
 > Want the `aitools` command globally? Install in editable mode with zero extra packages:
@@ -58,9 +87,12 @@ ai-tools-notes/
 ├── tools/
 │   ├── 01-ai-context/           # Context packer, token analyzer & secret redactor
 │   ├── 02-visual-cards/         # Zero-CDN Code / AI Chat / Markdown card studio (GitHub Pages)
-│   └── 03-subtitle-studio/      # SRT / VTT / ASS converter, splitter, syncer, merger & QA
+│   ├── 03-subtitle-studio/      # SRT / VTT / ASS converter, splitter, syncer, merger & QA
+│   ├── 04-code-metrics/         # LOC counter, Python AST complexity & TODO/FIXME scanner
+│   ├── 05-config-toolkit/       # JSON / .env / INI / TOML diff, template, check & convert
+│   └── 06-git-release-kit/      # Conventional Commits linter, changelog & SemVer bumper
 ├── workflows/                   # 12 categorized ComfyUI workflows (video, T2I, I2I, upscale/control)
-├── examples/                    # Safe demo code & bilingual subtitle samples
+├── examples/                    # Safe demo code, configs, commits & bilingual subtitle samples
 ├── tests/                       # Stdlib unittest suite (CI on Linux & Windows)
 ├── workflow.json                # Original ComfyUI SDXL portrait workflow
 └── .github/workflows/           # Automated CI & GitHub Pages deployment

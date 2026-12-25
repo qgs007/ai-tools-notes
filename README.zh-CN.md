@@ -14,11 +14,26 @@
 
 ## 工具分类总览
 
+### AI 与创作工具
+
 | 编号 | 分类名称 | 解决什么痛点 | 快速入口 | 详细文档 |
 | ---- | -------- | ------------ | -------- | -------- |
 | **01** | **AI 上下文打包与脱敏 (`ctxpack`)** | 一键按 `.gitignore` 扫描项目、估算中英文 Token 占用、自动脱敏常见密钥，导出 Markdown / XML / JSON 及可视化报告 | `python -m aitools ctx` | [查看文档](tools/01-ai-context/README.md) |
 | **02** | **视觉卡片工坊 (Web)** | 纯本地把代码片段、AI 对话、Markdown 笔记生成高颜值卡片，支持 8 套主题、纯 SVG 与 2 倍高清 PNG 导出 | [在线体验](https://qgs007.github.io/ai-tools-notes/) / `aitools card` | [查看文档](tools/02-visual-cards/README.md) |
 | **03** | **智能字幕工坊 (`srt_studio`)** | SRT / VTT / ASS 互转、长句自然断句、时间轴平移/变速、中英双语合并、阅读速度/重叠/敏感词质检与离线校对页 | `python -m aitools srt` | [查看文档](tools/03-subtitle-studio/README.md) |
+
+### 代码与工程工具
+
+| 编号 | 分类名称 | 解决什么痛点 | 快速入口 | 详细文档 |
+| ---- | -------- | ------------ | -------- | -------- |
+| **04** | **代码统计与复杂度分析 (`code_stats`)** | 多语言代码/注释/空行统计、基于 Python `ast` 的圈复杂度/行数/参数检查、`TODO`/`FIXME` 技术债扫描 | `python -m aitools stats` | [查看文档](tools/04-code-metrics/README.md) |
+| **05** | **配置与 `.env` 工具箱 (`cfgkit`)** | JSON/`.env`/INI/TOML 深度对比、脱敏生成 `.env.example`、校验缺失环境变量、格式互转及 JSON 美化 | `python -m aitools cfg` | [查看文档](tools/05-config-toolkit/README.md) |
+| **06** | **Git 与发版助手 (`release_kit`)** | Conventional Commits 规范校验、自动分组生成 Markdown 更新日志、一键计算/回写 SemVer 版本号 | `python -m aitools rel` | [查看文档](tools/06-git-release-kit/README.md) |
+
+### ComfyUI 工作流存档
+
+| 编号 | 分类名称 | 解决什么痛点 | 快速入口 | 详细文档 |
+| ---- | -------- | ------------ | -------- | -------- |
 | **WF** | **ComfyUI 工作流大全（12+ 套）** | 覆盖**视频**（Qwen 提示词 + Wan2.1 文生/图生/首尾帧、LTX-Video）、**文生图**（Qwen-Image 中文排版、Flux.1、SDXL Refiner）、**图生图**（Qwen-Image-Edit 指令改图、风格迁移、局部重绘）、**超分放大与 ControlNet 控图**，另原样保留 `workflow.json` | `python -m aitools wf` | [查看目录](workflows/README.md) |
 
 ---
@@ -43,6 +58,20 @@ python -m aitools card --open
 python -m aitools srt check examples/sample_en.srt
 python -m aitools srt merge examples/sample_en.srt examples/sample_zh.srt -o bilingual.ass --format ass
 python -m aitools srt preview examples/sample_en.srt -o preview.html
+
+# 04 — 代码统计、Python 复杂度分析与 TODO/FIXME 扫描
+python -m aitools stats . --complexity --todos
+
+# 05 — 配置对比、.env 脱敏模板与格式转换
+python -m aitools cfg env-template .env -o .env.example
+python -m aitools cfg convert pyproject.toml --to json
+
+# 06 — 提交规范校验、生成更新日志与计算 SemVer
+python -m aitools rel lint-msg examples/sample_commits.txt --file
+python -m aitools rel changelog --from-file examples/sample_commits.txt --version v1.1.0
+
+# WF — 列出所有分类 ComfyUI 工作流
+python -m aitools wf
 ```
 
 > 如需全局直接使用 `aitools` 命令，可运行：`pip install -e .`（零额外依赖）。
@@ -57,7 +86,10 @@ ai-tools-notes/
 ├── tools/
 │   ├── 01-ai-context/           # AI 上下文打包、Token 统计与密钥脱敏
 │   ├── 02-visual-cards/         # 零 CDN 代码/对话/Markdown 卡片网页工具（GitHub Pages）
-│   └── 03-subtitle-studio/      # SRT / VTT / ASS 转换、断句、对齐、双语合并与质检
+│   ├── 03-subtitle-studio/      # SRT / VTT / ASS 转换、断句、对齐、双语合并与质检
+│   ├── 04-code-metrics/         # 多语言代码统计、Python 复杂度分析与 TODO 扫描
+│   ├── 05-config-toolkit/       # JSON / .env / INI / TOML 对比、脱敏、校验与转换
+│   └── 06-git-release-kit/      # 提交规范校验、Changelog 生成与 SemVer 升级
 ├── workflows/                   # 12 套分类 ComfyUI 工作流（视频/文生图/图生图/超分控图）
 ├── examples/                    # 示例脚本与中英双语字幕样例
 ├── tests/                       # 标准库单元测试（CI 覆盖 Linux 与 Windows）

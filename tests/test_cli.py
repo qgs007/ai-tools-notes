@@ -53,6 +53,22 @@ class TestUnifiedCLI(unittest.TestCase):
         self.assertIn("qwen-prompt-wan21-t2v.json", res.stdout)
         self.assertIn("Total: 13 workflow JSON file(s)", res.stdout)
 
+    def test_stats_command(self):
+        res = self._run("stats", "examples", "--todos")
+        self.assertEqual(res.returncode, 0, msg=res.stderr)
+        self.assertIn("Code Metrics Summary", res.stdout)
+
+    def test_cfg_command(self):
+        res = self._run("cfg", "convert", "pyproject.toml", "--to", "json")
+        self.assertEqual(res.returncode, 0, msg=res.stderr)
+        self.assertIn('"name": "ai-tools-notes"', res.stdout)
+
+    def test_rel_command(self):
+        res = self._run("rel", "changelog", "--from-file", "examples/sample_commits.txt", "--version", "v1.1.0")
+        self.assertEqual(res.returncode, 0, msg=res.stderr)
+        self.assertIn("## v1.1.0", res.stdout)
+        self.assertIn("### Breaking Changes", res.stdout)
+
 
 if __name__ == "__main__":
     unittest.main()

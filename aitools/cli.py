@@ -26,6 +26,9 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 CTXPACK_PATH = REPO_ROOT / "tools" / "01-ai-context" / "ctxpack.py"
 CARD_DIR = REPO_ROOT / "tools" / "02-visual-cards"
 SRT_STUDIO_PATH = REPO_ROOT / "tools" / "03-subtitle-studio" / "srt_studio.py"
+CODE_STATS_PATH = REPO_ROOT / "tools" / "04-code-metrics" / "code_stats.py"
+CFGKIT_PATH = REPO_ROOT / "tools" / "05-config-toolkit" / "cfgkit.py"
+RELEASE_KIT_PATH = REPO_ROOT / "tools" / "06-git-release-kit" / "release_kit.py"
 WORKFLOWS_DIR = REPO_ROOT / "workflows"
 
 
@@ -40,23 +43,38 @@ def _load_module(name: str, path: Path):
 
 
 def _cmd_list() -> int:
-    print(f"ai-tools-notes v{__version__} — Categorized Zero-Dependency AI & Creator Toolkit")
-    print("=" * 72)
-    print("  [01] ctx   AI Context Packer & Secret Redactor")
-    print("             Path: tools/01-ai-context/ctxpack.py")
-    print("             Run : python -m aitools ctx . --stats-only --budget 128000")
+    print(f"ai-tools-notes v{__version__} — Categorized Zero-Dependency AI & Developer Toolkit")
+    print("=" * 76)
+    print("AI & Creator Tools:")
+    print("  [01] ctx    AI Context Packer & Secret Redactor")
+    print("              Path: tools/01-ai-context/ctxpack.py")
+    print("              Run : python -m aitools ctx . --stats-only --budget 128000")
     print()
-    print("  [02] card  Visual Cards Studio (Code / AI Chat / Markdown, Web)")
-    print("             Path: tools/02-visual-cards/index.html")
-    print("             Run : python -m aitools card --open")
+    print("  [02] card   Visual Cards Studio (Code / AI Chat / Markdown, Web)")
+    print("              Path: tools/02-visual-cards/index.html")
+    print("              Run : python -m aitools card --open")
     print()
-    print("  [03] srt   Smart Subtitle Studio (SRT / VTT / ASS)")
-    print("             Path: tools/03-subtitle-studio/srt_studio.py")
-    print("             Run : python -m aitools srt check examples/sample_en.srt")
+    print("  [03] srt    Smart Subtitle Studio (SRT / VTT / ASS)")
+    print("              Path: tools/03-subtitle-studio/srt_studio.py")
+    print("              Run : python -m aitools srt check examples/sample_en.srt")
     print()
-    print("  [WF] wf    ComfyUI Workflows Library (12+ categorized workflows + workflow.json)")
-    print("             Path: workflows/ (docs: workflows/README.md)")
-    print("             Run : python -m aitools wf")
+    print("Code & Developer Tools:")
+    print("  [04] stats  Code Metrics, Python AST Complexity & TODO Scanner")
+    print("              Path: tools/04-code-metrics/code_stats.py")
+    print("              Run : python -m aitools stats . --complexity --todos")
+    print()
+    print("  [05] cfg    Config & .env Toolkit (diff, template, check, convert, format)")
+    print("              Path: tools/05-config-toolkit/cfgkit.py")
+    print("              Run : python -m aitools cfg env-template .env -o .env.example")
+    print()
+    print("  [06] rel    Git & Release Kit (lint-msg, changelog, bump)")
+    print("              Path: tools/06-git-release-kit/release_kit.py")
+    print("              Run : python -m aitools rel changelog --from-file examples/sample_commits.txt")
+    print()
+    print("ComfyUI Workflows:")
+    print("  [WF] wf     ComfyUI Workflows Library (12+ categorized workflows + workflow.json)")
+    print("              Path: workflows/ (docs: workflows/README.md)")
+    print("              Run : python -m aitools wf")
     return 0
 
 
@@ -129,13 +147,16 @@ def main(argv: Sequence[str] | None = None) -> int:
     _configure_utf8_stdio()
     args = list(sys.argv[1:] if argv is None else argv)
     if not args or args[0] in ("-h", "--help"):
-        print("usage: aitools {list,ctx,card,srt,wf} [options...]")
+        print("usage: aitools {list,ctx,card,srt,stats,cfg,rel,wf} [options...]")
         print()
         print("commands:")
         print("  list     Show all categorized tools and quick commands")
         print("  ctx      Run 01-ai-context/ctxpack.py")
         print("  card     Launch 02-visual-cards local web server")
         print("  srt      Run 03-subtitle-studio/srt_studio.py")
+        print("  stats    Run 04-code-metrics/code_stats.py")
+        print("  cfg      Run 05-config-toolkit/cfgkit.py")
+        print("  rel      Run 06-git-release-kit/release_kit.py")
         print("  wf       List all categorized ComfyUI workflow JSONs")
         print("  --version  Show version")
         return 0
@@ -155,6 +176,15 @@ def main(argv: Sequence[str] | None = None) -> int:
         return _cmd_card(rest)
     if cmd == "srt":
         mod = _load_module("aitools_srt_studio", SRT_STUDIO_PATH)
+        return mod.main(rest)
+    if cmd == "stats":
+        mod = _load_module("aitools_code_stats", CODE_STATS_PATH)
+        return mod.main(rest)
+    if cmd == "cfg":
+        mod = _load_module("aitools_cfgkit", CFGKIT_PATH)
+        return mod.main(rest)
+    if cmd == "rel":
+        mod = _load_module("aitools_release_kit", RELEASE_KIT_PATH)
         return mod.main(rest)
 
     print(f"error: unknown command {cmd!r}. Run `aitools list` to see available tools.", file=sys.stderr)
