@@ -8,7 +8,7 @@ import tempfile
 import unittest
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-CTXPACK_PATH = REPO_ROOT / "tools" / "01-ai-context" / "ctxpack.py"
+CTXPACK_PATH = REPO_ROOT / "tools" / "ctxpack" / "ctxpack.py"
 
 
 def _load_ctxpack():

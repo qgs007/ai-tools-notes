@@ -1,69 +1,17 @@
 (function () {
   "use strict";
 
-  const I18N = {
-    en: {
-      appTitle: "Visual Cards Studio",
-      appSubtitle: "100% local & privacy-first — zero uploads, zero CDN",
-      copySvg: "Copy SVG",
-      downloadSvg: "Export SVG",
-      downloadPng: "Export PNG (2x)",
-      modeLabel: "Card Mode",
-      modeCode: "Code",
-      modeChat: "AI Chat",
-      modeMarkdown: "Markdown",
-      contentLabel: "Content",
-      loadSample: "Load sample",
-      syntaxLabel: "Syntax Language",
-      themeLabel: "Theme (8)",
-      aspectLabel: "Aspect Ratio",
-      chromeLabel: "Window Style",
-      titleLabel: "Window Title",
-      watermarkLabel: "Watermark",
-      paddingLabel: "Padding",
-      fontSizeLabel: "Font Size",
-      radiusLabel: "Corner Radius",
-      lineNumbersLabel: "Show line numbers",
-      privacyNote: "Rendered as pure SVG locally in your browser. PNG export uses 2x Canvas with zero network requests.",
-      hintCode: "Paste any code snippet. Highlighting runs completely locally.",
-      hintChat: "Use prefixes like 'User:' / 'AI:' (or '用户:' / '助手:') on each message block.",
-      hintMarkdown: "Supports # Heading, ## Subheading, - bullet, > quote, **bold**, and `inline code`.",
-      copied: "SVG copied to clipboard!",
-      exportedSvg: "Exported card.svg",
-      exportedPng: "Exported card.png (2x)",
-      copyFallback: "Clipboard unavailable — please use Export SVG.",
-    },
-    zh: {
-      appTitle: "视觉卡片工坊",
-      appSubtitle: "100% 本地运行、隐私优先 — 零上传、零 CDN",
-      copySvg: "复制 SVG",
-      downloadSvg: "导出 SVG",
-      downloadPng: "导出高清 PNG (2x)",
-      modeLabel: "卡片模式",
-      modeCode: "代码卡片",
-      modeChat: "AI 对话",
-      modeMarkdown: "Markdown",
-      contentLabel: "内容编辑",
-      loadSample: "载入示例",
-      syntaxLabel: "代码语言",
-      themeLabel: "精选主题 (8)",
-      aspectLabel: "画幅比例",
-      chromeLabel: "窗口样式",
-      titleLabel: "窗口标题",
-      watermarkLabel: "右下角水印",
-      paddingLabel: "外边距",
-      fontSizeLabel: "字号",
-      radiusLabel: "圆角",
-      lineNumbersLabel: "显示行号",
-      privacyNote: "全部通过纯 SVG 在浏览器本地渲染，PNG 导出采用 2 倍 Canvas 绘制，不联网、不上传。",
-      hintCode: "粘贴任意代码片段，内置轻量级语法高亮。",
-      hintChat: "每条消息以 'User:' / 'AI:'（或 '用户:' / '助手:'）开头即可自动分气泡。",
-      hintMarkdown: "支持 # 标题、## 二级标题、- 列表、> 引用、**加粗** 与 `行内代码`。",
-      copied: "已复制 SVG 到剪贴板！",
-      exportedSvg: "已导出 card.svg",
-      exportedPng: "已导出高清 card.png (2x)",
-      copyFallback: "无法访问剪贴板，请直接点击导出 SVG。",
-    },
+  const HINTS = {
+    code: "直接贴代码就行，内置了简单的语法高亮。",
+    chat: "每条对话用 用户:/助手: 或者 User:/AI: 开头，会自动分气泡。",
+    markdown: "支持 # 标题、## 二级标题、- 列表、> 引用、**加粗** 和 `行内代码`。",
+  };
+
+  const MSGS = {
+    copied: "已复制 SVG",
+    exportedSvg: "已下载 visual-card.svg",
+    exportedPng: "已导出 visual-card.png",
+    copyFallback: "浏览器没给剪贴板权限，点下载 SVG 就行。",
   };
 
   const THEMES = [
@@ -305,14 +253,13 @@
   };
 
   const state = {
-    uiLang: "en",
     mode: "code",
     codeLang: "python",
     themeId: "midnight-aurora",
     aspect: "auto",
     chrome: "macos",
     title: SAMPLES.code.title,
-    watermark: "ai-tools-notes",
+    watermark: "qgs007",
     padding: 48,
     fontSize: 15,
     radius: 16,
@@ -793,21 +740,8 @@ ${bodyMarkup}
     }, 2800);
   }
 
-  function applyI18n() {
-    const dict = I18N[state.uiLang];
-    document.querySelectorAll("[data-i18n]").forEach((node) => {
-      const key = node.getAttribute("data-i18n");
-      if (dict[key]) node.textContent = dict[key];
-    });
-    updateHint();
-  }
-
   function updateHint() {
-    const dict = I18N[state.uiLang];
-    if (state.mode === "code") els.modeHint.textContent = dict.hintCode;
-    else if (state.mode === "chat") els.modeHint.textContent = dict.hintChat;
-    else els.modeHint.textContent = dict.hintMarkdown;
-
+    els.modeHint.textContent = HINTS[state.mode] || "";
     els.langGroup.classList.toggle("hidden", state.mode !== "code");
     els.lineNumGroup.classList.toggle("hidden", state.mode !== "code");
   }
@@ -858,7 +792,7 @@ ${bodyMarkup}
   function exportSvg() {
     const blob = new Blob([lastSvgString], { type: "image/svg+xml;charset=utf-8" });
     downloadBlob(blob, "visual-card.svg");
-    showToast(I18N[state.uiLang].exportedSvg);
+    showToast(MSGS.exportedSvg);
   }
 
   function exportPng() {
@@ -877,13 +811,13 @@ ${bodyMarkup}
       canvas.toBlob(function (pngBlob) {
         if (pngBlob) {
           downloadBlob(pngBlob, "visual-card.png");
-          showToast(I18N[state.uiLang].exportedPng);
+          showToast(MSGS.exportedPng);
         }
       }, "image/png");
     };
     img.onerror = function () {
       URL.revokeObjectURL(url);
-      showToast(I18N[state.uiLang].copyFallback);
+      showToast(MSGS.copyFallback);
     };
     img.src = url;
   }
@@ -892,10 +826,10 @@ ${bodyMarkup}
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard
         .writeText(lastSvgString)
-        .then(() => showToast(I18N[state.uiLang].copied))
-        .catch(() => showToast(I18N[state.uiLang].copyFallback));
+        .then(() => showToast(MSGS.copied))
+        .catch(() => showToast(MSGS.copyFallback));
     } else {
-      showToast(I18N[state.uiLang].copyFallback);
+      showToast(MSGS.copyFallback);
     }
   }
 
@@ -918,16 +852,6 @@ ${bodyMarkup}
   }
 
   function bindEvents() {
-    document.querySelectorAll("[data-lang]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        state.uiLang = btn.dataset.lang;
-        document.querySelectorAll("[data-lang]").forEach((b) => {
-          b.classList.toggle("active", b.dataset.lang === state.uiLang);
-        });
-        applyI18n();
-      });
-    });
-
     els.modeSwitch.querySelectorAll(".seg-btn").forEach((btn) => {
       btn.addEventListener("click", () => setMode(btn.dataset.mode, true));
     });
@@ -991,6 +915,6 @@ ${bodyMarkup}
   els.codeLangSelect.value = state.codeLang;
   buildThemeGrid();
   bindEvents();
-  applyI18n();
+  updateHint();
   render();
 })();

@@ -5,46 +5,14 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "ai-tools-notes"
 version = "1.0.0"
-description = "Zero-dependency, privacy-first AI & creator toolkit: AI Context Packer (ctxpack), Code/Chat Card Studio (Web), and Smart Subtitle Studio (SRT/VTT/ASS)."
+description = "平时自己整理的 ComfyUI 工作流和日常 Python / 前端小工具"
 readme = "README.md"
 license = { file = "LICENSE" }
 requires-python = ">=3.10"
-authors = [
-    { name = "qgs007" }
-]
-keywords = [
-    "ai-tools",
-    "cli",
-    "context-packer",
-    "secret-redaction",
-    "code-to-image",
-    "subtitle-editor",
-    "zero-dependency",
-    "privacy-first",
-]
-classifiers = [
-    "Development Status :: 5 - Production/Stable",
-    "Intended Audience :: Developers",
-    "License :: OSI Approved :: MIT License",
-    "Operating System :: OS Independent",
-    "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.10",
-    "Programming Language :: Python :: 3.11",
-    "Programming Language :: Python :: 3.12",
-    "Topic :: Software Development :: Build Tools",
-    "Topic :: Multimedia :: Video",
-    "Topic :: Utilities",
-]
 dependencies = []
 
 [project.scripts]
 aitools = "aitools.cli:main"
-
-[project.urls]
-Homepage = "https://github.com/qgs007/ai-tools-notes"
-Repository = "https://github.com/qgs007/ai-tools-notes"
-Issues = "https://github.com/qgs007/ai-tools-notes/issues"
-"Live Web Studio" = "https://qgs007.github.io/ai-tools-notes/"
 
 [tool.setuptools.packages.find]
 include = ["aitools*"]

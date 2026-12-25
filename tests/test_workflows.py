@@ -18,7 +18,7 @@ class TestWorkflows(unittest.TestCase):
         self.assertEqual(root_wf.stat().st_size, 613)
 
     def test_all_categorized_workflows_valid_and_wired(self):
-        expected_cats = {"video", "text-to-image", "image-to-image", "upscale-and-control"}
+        expected_cats = {"video", "t2i", "i2i", "upscale-control"}
         files = sorted(WORKFLOWS_DIR.rglob("*.json"))
         self.assertGreaterEqual(len(files), 12)
 

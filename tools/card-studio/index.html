@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>代码 / 对话卡片工具</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">&#9635;</div>
+      <div>
+        <h1>代码 / 对话卡片工具</h1>
+        <p>本地直接生成，不上传图片也不联网</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button type="button" class="btn secondary" id="btnCopySvg">复制 SVG</button>
+      <button type="button" class="btn secondary" id="btnDownloadSvg">下载 SVG</button>
+      <button type="button" class="btn primary" id="btnDownloadPng">导出 PNG</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="sidebar">
+      <section class="group">
+        <label class="group-label">模式</label>
+        <div class="segmented" id="modeSwitch">
+          <button type="button" class="seg-btn active" data-mode="code">代码</button>
+          <button type="button" class="seg-btn" data-mode="chat">AI 对话</button>
+          <button type="button" class="seg-btn" data-mode="markdown">Markdown</button>
+        </div>
+      </section>
+
+      <section class="group">
+        <div class="row-between">
+          <label class="group-label" for="contentInput">内容</label>
+          <button type="button" class="link-btn" id="btnLoadSample">载入示例</button>
+        </div>
+        <textarea id="contentInput" spellcheck="false" rows="10"></textarea>
+        <p class="hint" id="modeHint"></p>
+      </section>
+
+      <section class="group" id="langGroup">
+        <label class="group-label" for="codeLangSelect">语言高亮</label>
+        <select id="codeLangSelect">
+          <option value="python">Python</option>
+          <option value="javascript">JavaScript / TypeScript</option>
+          <option value="go">Go</option>
+          <option value="rust">Rust</option>
+          <option value="bash">Bash / Shell</option>
+          <option value="json">JSON</option>
+          <option value="sql">SQL</option>
+          <option value="html">HTML / CSS</option>
+        </select>
+      </section>
+
+      <section class="group">
+        <label class="group-label">配色主题</label>
+        <div class="theme-grid" id="themeGrid"></div>
+      </section>
+
+      <section class="group grid-2">
+        <div>
+          <label class="group-label" for="aspectSelect">比例</label>
+          <select id="aspectSelect">
+            <option value="auto">自适应</option>
+            <option value="1:1">1:1 方图</option>
+            <option value="3:4">3:4 竖图</option>
+            <option value="16:9">16:9 横图</option>
+          </select>
+        </div>
+        <div>
+          <label class="group-label" for="chromeSelect">窗口样式</label>
+          <select id="chromeSelect">
+            <option value="macos">macOS 圆点</option>
+            <option value="minimal">极简顶栏</option>
+            <option value="none">无边框</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="group grid-2">
+        <div>
+          <label class="group-label" for="titleInput">标题</label>
+          <input type="text" id="titleInput" value="snippet.py" placeholder="文件名或标题">
+        </div>
+        <div>
+          <label class="group-label" for="watermarkInput">水印</label>
+          <input type="text" id="watermarkInput" value="qgs007" placeholder="留空不显示">
+        </div>
+      </section>
+
+      <section class="group sliders">
+        <div class="slider-row">
+          <div class="row-between">
+            <label for="paddingRange">边距</label>
+            <span id="paddingVal">48px</span>
+          </div>
+          <input type="range" id="paddingRange" min="20" max="96" value="48">
+        </div>
+        <div class="slider-row">
+          <div class="row-between">
+            <label for="fontSizeRange">字号</label>
+            <span id="fontSizeVal">15px</span>
+          </div>
+          <input type="range" id="fontSizeRange" min="12" max="24" value="15">
+        </div>
+        <div class="slider-row">
+          <div class="row-between">
+            <label for="radiusRange">圆角</label>
+            <span id="radiusVal">16px</span>
+          </div>
+          <input type="range" id="radiusRange" min="0" max="32" value="16">
+        </div>
+      </section>
+
+      <section class="group toggle-row" id="lineNumGroup">
+        <label for="lineNumbersToggle">显示行号</label>
+        <input type="checkbox" id="lineNumbersToggle" checked>
+      </section>
+    </aside>
+
+    <section class="stage-wrap">
+      <div class="stage-meta">
+        <span id="dimensionBadge">0 × 0 px</span>
+        <span id="statusToast" class="toast" aria-live="polite"></span>
+      </div>
+      <div class="stage">
+        <div id="previewMount" class="preview-mount"></div>
+      </div>
+      <footer class="stage-footer">
+        <span>预览和导出都是浏览器本地 SVG / Canvas 渲染，不走任何外部接口。</span>
+      </footer>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

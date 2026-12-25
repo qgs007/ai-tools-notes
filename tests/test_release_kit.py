@@ -8,7 +8,7 @@ import tempfile
 import unittest
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-TOOL_PATH = REPO_ROOT / "tools" / "06-git-release-kit" / "release_kit.py"
+TOOL_PATH = REPO_ROOT / "tools" / "release-helper" / "release_kit.py"
 
 
 def _load():

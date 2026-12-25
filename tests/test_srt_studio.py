@@ -7,7 +7,7 @@ import tempfile
 import unittest
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-SRT_PATH = REPO_ROOT / "tools" / "03-subtitle-studio" / "srt_studio.py"
+SRT_PATH = REPO_ROOT / "tools" / "srt-tool" / "srt_studio.py"
 
 
 def _load_srt():

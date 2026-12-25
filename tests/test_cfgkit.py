@@ -8,7 +8,7 @@ import tempfile
 import unittest
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-TOOL_PATH = REPO_ROOT / "tools" / "05-config-toolkit" / "cfgkit.py"
+TOOL_PATH = REPO_ROOT / "tools" / "env-kit" / "cfgkit.py"
 
 
 def _load():
